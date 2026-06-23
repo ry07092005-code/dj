@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dheeraj Bhagat — Performance Marketing Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0A0F1E;
+    --navy-2: #111827;
+    --navy-3: #1a2236;
+    --blue: #2563EB;
+    --blue-light: #3B82F6;
+    --blue-dim: #1e3a6e;
+    --green: #10B981;
+    --red: #EF4444;
+    --amber: #F59E0B;
+    --white: #F8FAFC;
+    --muted: #94A3B8;
+    --border: rgba(255,255,255,0.07);
+    --card: rgba(255,255,255,0.04);
+    --card-hover: rgba(255,255,255,0.07);
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--navy); color: var(--white); line-height: 1.6; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(10,15,30,0.88); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 1rem; font-weight: 600; color: var(--blue-light); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-badge { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 100px; background: rgba(16,185,129,0.12); color: var(--green); border: 1px solid rgba(16,185,129,0.25); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 6rem 2.5rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -200px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%); pointer-events: none; }
+  .hero-eyebrow { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--blue-light); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+  .hero h1 span { color: var(--blue-light); }
+  .hero-sub { font-size: 1rem; color: var(--muted); max-width: 520px; margin-bottom: 2.5rem; line-height: 1.75; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .btn-primary { padding: 0.7rem 1.6rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; background: var(--blue); color: #fff; border: none; cursor: pointer; text-decoration: none; display: inline-block; transition: background 0.2s, transform 0.1s; }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+  .btn-outline { padding: 0.7rem 1.6rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.15); cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.2s, transform 0.1s; }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.4); transform: translateY(-1px); }
+
+  .ticker-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; max-width: 720px; }
+  .ticker-cell { background: var(--navy-2); padding: 1.1rem 1.4rem; }
+  .ticker-label { font-family: var(--mono); font-size: 0.62rem; font-weight: 500; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.35rem; }
+  .ticker-val { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--white); }
+  .ticker-val.green { color: var(--green); }
+  .ticker-val.blue { color: var(--blue-light); }
+  .ticker-delta { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); margin-top: 0.2rem; }
+
+  section { padding: 5.5rem 2.5rem; max-width: 1080px; margin: 0 auto; }
+  .section-eyebrow { font-family: var(--mono); font-size: 0.68rem; font-weight: 500; color: var(--blue-light); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-title { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1rem; }
+  .section-sub { color: var(--muted); max-width: 540px; margin-bottom: 2.75rem; line-height: 1.7; font-size: 0.93rem; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; font-size: 0.94rem; }
+  .about-text strong { color: var(--white); font-weight: 600; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; }
+  .stat-num { font-family: var(--mono); font-size: 1.75rem; font-weight: 700; color: var(--white); margin-bottom: 0.25rem; }
+  .stat-num span { color: var(--blue-light); }
+  .stat-desc { font-size: 0.77rem; color: var(--muted); }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.4rem; transition: background 0.2s, border-color 0.2s; }
+  .skill-card:hover { background: var(--card-hover); border-color: rgba(37,99,235,0.3); }
+  .skill-icon { width: 36px; height: 36px; border-radius: 8px; margin-bottom: 0.9rem; display: flex; align-items: center; justify-content: center; background: rgba(37,99,235,0.14); font-size: 1rem; }
+  .skill-card h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .skill-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.65rem; }
+  .tag { font-family: var(--mono); font-size: 0.62rem; font-weight: 500; padding: 0.18rem 0.55rem; border-radius: 100px; background: rgba(37,99,235,0.1); color: var(--blue-light); border: 1px solid rgba(37,99,235,0.2); }
+
+  .projects-list { display: flex; flex-direction: column; gap: 2rem; }
+  .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; transition: border-color 0.2s; }
+  .project-card:hover { border-color: rgba(37,99,235,0.3); }
+  .project-header { padding: 1.75rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; }
+  .project-meta { flex: 1; }
+  .project-brand { font-family: var(--mono); font-size: 0.62rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.45rem; }
+  .project-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .project-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.7; max-width: 500px; }
+  .intern-badge { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.62rem; font-family: var(--mono); font-weight: 600; padding: 0.2rem 0.65rem; border-radius: 100px; background: rgba(245,158,11,0.1); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); margin-bottom: 0.6rem; }
+  .project-kpis { display: flex; gap: 0.65rem; flex-wrap: wrap; align-items: flex-start; }
+  .kpi { background: var(--navy-3); border: 1px solid var(--border); border-radius: 8px; padding: 0.65rem 0.9rem; text-align: center; min-width: 84px; }
+  .kpi-val { font-family: var(--mono); font-size: 1.1rem; font-weight: 700; display: block; margin-bottom: 0.12rem; }
+  .kpi-val.green { color: var(--green); }
+  .kpi-val.blue { color: var(--blue-light); }
+  .kpi-val.amber { color: var(--amber); }
+  .kpi-name { font-size: 0.6rem; color: var(--muted); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; }
+  .project-body { padding: 1.75rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .project-section h4 { font-size: 0.65rem; font-family: var(--mono); font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.9rem; }
+  .funnel { display: flex; flex-direction: column; gap: 0.45rem; }
+  .funnel-step { display: flex; align-items: center; gap: 0.65rem; }
+  .funnel-bar-wrap { flex: 1; background: rgba(255,255,255,0.05); border-radius: 4px; height: 26px; position: relative; overflow: hidden; }
+  .funnel-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding: 0 0.65rem; font-family: var(--mono); font-size: 0.68rem; font-weight: 600; color: var(--white); }
+  .funnel-label { font-size: 0.67rem; color: var(--muted); width: 76px; text-align: right; font-family: var(--mono); }
+  .insight-list { display: flex; flex-direction: column; gap: 0.55rem; }
+  .insight-item { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  .insight-dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 0.5rem; flex-shrink: 0; }
+  .dot-green { background: var(--green); }
+  .dot-blue { background: var(--blue-light); }
+  .dot-amber { background: var(--amber); }
+  .channel-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .channel-row { display: flex; flex-direction: column; gap: 0.22rem; }
+  .channel-meta { display: flex; justify-content: space-between; font-size: 0.73rem; }
+  .channel-name { color: var(--white); font-weight: 500; }
+  .channel-spend { color: var(--muted); font-family: var(--mono); }
+  .channel-track { height: 5px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+  .channel-fill { height: 100%; border-radius: 3px; }
+
+  .exp-list { display: flex; flex-direction: column; }
+  .exp-item { display: grid; grid-template-columns: 160px 1fr; gap: 2rem; padding: 1.75rem 0; border-bottom: 1px solid var(--border); }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-period { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); padding-top: 0.2rem; line-height: 1.6; }
+  .exp-role { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+  .exp-company { font-size: 0.8rem; color: var(--blue-light); margin-bottom: 0.65rem; font-family: var(--mono); }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .exp-bullets li { font-size: 0.845rem; color: var(--muted); padding-left: 1rem; position: relative; line-height: 1.6; }
+  .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--blue-light); font-size: 0.75rem; top: 0.15rem; }
+
+  .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .client-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; transition: background 0.2s; }
+  .client-card:hover { background: var(--card-hover); }
+  .client-logo { width: 38px; height: 38px; border-radius: 8px; background: var(--blue-dim); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 0.7rem; font-weight: 700; color: var(--blue-light); margin-bottom: 0.65rem; }
+  .client-name { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.2rem; }
+  .client-type { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.4rem; font-family: var(--mono); }
+  .client-tag { display: inline-block; font-size: 0.62rem; padding: 0.15rem 0.55rem; border-radius: 100px; font-family: var(--mono); font-weight: 500; border: 1px solid rgba(16,185,129,0.3); background: rgba(16,185,129,0.08); color: var(--green); }
+
+  .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; display: flex; gap: 0.9rem; align-items: center; }
+  .cert-icon { width: 38px; height: 38px; border-radius: 8px; background: rgba(37,99,235,0.12); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .cert-name { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.18rem; }
+  .cert-issuer { font-size: 0.72rem; color: var(--muted); font-family: var(--mono); }
+
+  .contact-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2.75rem; text-align: center; }
+  .contact-box h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.65rem; }
+  .contact-box p { color: var(--muted); margin-bottom: 1.75rem; max-width: 460px; margin-left: auto; margin-right: auto; font-size: 0.92rem; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link { display: flex; align-items: center; gap: 0.45rem; padding: 0.65rem 1.1rem; background: var(--navy-3); border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem; color: var(--white); text-decoration: none; font-weight: 500; transition: border-color 0.2s; }
+  .contact-link:hover { border-color: var(--blue-light); }
+
+  footer { border-top: 1px solid var(--border); padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center; max-width: 1080px; margin: 0 auto; font-size: 0.75rem; color: var(--muted); font-family: var(--mono); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .hero { padding: 5rem 1.25rem 3rem; }
+    .ticker-row { grid-template-columns: repeat(2, 1fr); }
+    .about-grid, .project-body { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .clients-grid { grid-template-columns: 1fr 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.4rem; }
+    .project-header { flex-direction: column; }
+    .certs-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">DB.</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <span class="nav-badge">Open to Opportunities</span>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">// Performance Marketing · Meta Ads · Google Ads · Brand Strategy</p>
+  <h1>Dheeraj<br><span>Bhagat</span></h1>
+  <p class="hero-sub">
+    I turn ad spend into measurable results. From ₹5K test campaigns to managing larger budgets — I track ROAS, optimise CPL, and build funnels that actually convert. Currently seeking my next performance marketing role.
+  </p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn-primary">View Case Studies</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+  <div class="ticker-row">
+    <div class="ticker-cell">
+      <div class="ticker-label">// Best ROAS</div>
+      <div class="ticker-val green" id="t-roas">3.8×</div>
+      <div class="ticker-delta">↑ Meta campaign</div>
+    </div>
+    <div class="ticker-cell">
+      <div class="ticker-label">// Ad Spend Managed</div>
+      <div class="ticker-val blue">₹80K+</div>
+      <div class="ticker-delta">↑ across internships</div>
+    </div>
+    <div class="ticker-cell">
+      <div class="ticker-label">// Platforms</div>
+      <div class="ticker-val" style="font-size:1rem; padding-top:0.3rem;">Meta · Google</div>
+      <div class="ticker-delta">↑ Search · Social · Display</div>
+    </div>
+    <div class="ticker-cell">
+      <div class="ticker-label">// Internships</div>
+      <div class="ticker-val" id="t-intern">3</div>
+      <div class="ticker-delta">↑ + 1 agency co-founded</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-eyebrow">// Who I am</p>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="section-title">Data first,<br>creative always.</h2>
+      <p>I'm a <strong>performance marketing specialist</strong> based in Mumbai with hands-on experience running Meta and Google Ads campaigns, managing content strategy, and optimising for real ROI — not just vanity metrics.</p>
+      <p>I've interned at <strong>Hamari Pahchan</strong> and <strong>Break the Code</strong>, managed content & analytics at <strong>LAD Studio</strong>, and co-founded a social media marketing agency — giving me a full-stack view of digital marketing from content to paid performance.</p>
+      <p>Trained in digital marketing via <strong>Internshala</strong> and comfortable in Meta Ads Manager, Google Ads, Google Analytics, and campaign A/B frameworks. Graduated from <strong>College of Vocational Studies, Delhi University</strong>.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box">
+        <div class="stat-num">3.8<span>×</span></div>
+        <div class="stat-desc">Best ROAS achieved on a Meta campaign</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">₹80<span>K+</span></div>
+        <div class="stat-desc">Total ad spend managed across internships</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-desc">Digital marketing internships completed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4<span>+</span></div>
+        <div class="stat-desc">Brand accounts managed end-to-end</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-eyebrow">// What I bring</p>
+  <h2 class="section-title">Skills & Toolkit</h2>
+  <p class="section-sub">Hands-on across paid media, organic social, analytics, and content — with growing depth in performance and conversion-focused work.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <h3>Meta Ads</h3>
+      <p>Campaign setup, audience targeting, ad creative testing, and performance optimisation on Facebook and Instagram.</p>
+      <div class="skill-tags"><span class="tag">Ads Manager</span><span class="tag">Targeting</span><span class="tag">A/B Testing</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <h3>Google Ads</h3>
+      <p>Search and Display campaigns, keyword research, bid management, and lead generation — managed during internship at Break the Code.</p>
+      <div class="skill-tags"><span class="tag">Search</span><span class="tag">Display</span><span class="tag">Keywords</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <h3>Analytics & Reporting</h3>
+      <p>Google Analytics for tracking performance, reading campaign data, identifying drop-off points, and suggesting improvements.</p>
+      <div class="skill-tags"><span class="tag">Google Analytics</span><span class="tag">GA4</span><span class="tag">UTM</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">✍️</div>
+      <h3>Ad Copywriting</h3>
+      <p>Writing conversion-focused ad copy — hooks, pain-point framing, CTA testing — for social media and search campaigns.</p>
+      <div class="skill-tags"><span class="tag">Hooks</span><span class="tag">Direct Response</span><span class="tag">CTAs</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📅</div>
+      <h3>Content & Social Strategy</h3>
+      <p>Content calendar management, Instagram & Facebook marketing, hashtag research, and trend tracking across multiple brand accounts.</p>
+      <div class="skill-tags"><span class="tag">Instagram</span><span class="tag">Facebook</span><span class="tag">LinkedIn</span></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎬</div>
+      <h3>Video Editing & SEO</h3>
+      <p>Short-form video editing (InShot, CapCut, VN) for reels and campaign creatives. Basic SEO tools for organic visibility.</p>
+      <div class="skill-tags"><span class="tag">CapCut</span><span class="tag">InShot</span><span class="tag">SEO Tools</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-eyebrow">// Case Studies</p>
+  <h2 class="section-title">Campaign Work</h2>
+  <p class="section-sub">Entry-level paid campaigns run during internships and freelance projects — small budgets, real learning, and measurable results.</p>
+
+  <div class="projects-list">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-meta">
+          <div class="intern-badge">⚡ Internship Project · Break the Code</div>
+          <div class="project-brand">Case Study 01 · Lead Generation · Meta Ads</div>
+          <div class="project-title">Local Service Brand — Meta Lead Gen Campaign</div>
+          <div class="project-desc">Assisted in running a Meta Ads lead generation campaign for a local service client at Break the Code. Objective: drive form fills and enquiries within a limited ₹15,000 test budget over 4 weeks.</div>
+        </div>
+        <div class="project-kpis">
+          <div class="kpi"><span class="kpi-val green">3.8×</span><span class="kpi-name">ROAS</span></div>
+          <div class="kpi"><span class="kpi-val blue">3.2%</span><span class="kpi-name">CTR</span></div>
+          <div class="kpi"><span class="kpi-val amber">₹210</span><span class="kpi-name">CPL</span></div>
+          <div class="kpi"><span class="kpi-val">₹15K</span><span class="kpi-name">Budget</span></div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-section">
+          <h4>// Campaign Funnel</h4>
+          <div class="funnel">
+            <div class="funnel-step">
+              <span class="funnel-label">Impressions</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%; background:rgba(37,99,235,0.45);">42,000</div></div>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-label">Clicks</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:55%; background:rgba(37,99,235,0.45);">1,344</div></div>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-label">Landing Page</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:32%; background:rgba(37,99,235,0.45);">780</div></div>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-label">Form Fills</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:17%; background:rgba(16,185,129,0.6);">71</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-section">
+          <h4>// Placement Split</h4>
+          <div class="channel-list">
+            <div class="channel-row">
+              <div class="channel-meta"><span class="channel-name">Instagram Feed & Stories</span><span class="channel-spend">₹9,000 · 60%</span></div>
+              <div class="channel-track"><div class="channel-fill" style="width:60%; background:var(--blue-light);"></div></div>
+            </div>
+            <div class="channel-row">
+              <div class="channel-meta"><span class="channel-name">Facebook Feed</span><span class="channel-spend">₹4,500 · 30%</span></div>
+              <div class="channel-track"><div class="channel-fill" style="width:30%; background:var(--blue-light);"></div></div>
+            </div>
+            <div class="channel-row">
+              <div class="channel-meta"><span class="channel-name">Audience Network</span><span class="channel-spend">₹1,500 · 10%</span></div>
+              <div class="channel-track"><div class="channel-fill" style="width:10%; background:var(--blue-light);"></div></div>
+            </div>
+          </div>
+          <h4 style="margin-top:1.4rem;">// What I Learned</h4>
+          <div class="insight-list">
+            <div class="insight-item"><div class="insight-dot dot-green"></div>Instagram Stories placements had the lowest CPL — shifted more budget there in week 3</div>
+            <div class="insight-item"><div class="insight-dot dot-blue"></div>Lead form ads outperformed traffic-to-website ads by 40% in conversion rate</div>
+            <div class="insight-item"><div class="insight-dot dot-amber"></div>Changing the headline copy in week 2 dropped CPL from ₹310 to ₹210</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-meta">
+          <div class="intern-badge">⚡ Internship Project · Hamari Pahchan</div>
+          <div class="project-brand">Case Study 02 · Organic + Boosted Posts · Instagram</div>
+          <div class="project-title">NGO Brand Awareness — Instagram Growth Campaign</div>
+          <div class="project-desc">Managed Instagram content strategy and ran boosted post campaigns for Hamari Pahchan, an NGO focused on social awareness. Goal: grow reach and follower count on a ₹8,000/month micro-budget.</div>
+        </div>
+        <div class="project-kpis">
+          <div class="kpi"><span class="kpi-val green">+62%</span><span class="kpi-name">Reach</span></div>
+          <div class="kpi"><span class="kpi-val blue">4.1%</span><span class="kpi-name">Eng. Rate</span></div>
+          <div class="kpi"><span class="kpi-val amber">+38%</span><span class="kpi-name">Followers</span></div>
+          <div class="kpi"><span class="kpi-val">₹8K</span><span class="kpi-name">Budget</span></div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-section">
+          <h4>// Monthly Content Output</h4>
+          <div class="funnel">
+            <div class="funnel-step">
+              <span class="funnel-label">Posts / mo</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:90%; background:rgba(37,99,235,0.45);">18 posts</div></div>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-label">Reels / mo</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:55%; background:rgba(37,99,235,0.45);">8 reels</div></div>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-label">Boosted Posts</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:30%; background:rgba(37,99,235,0.45);">4 posts</div></div>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-label">Viral Reels</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:15%; background:rgba(16,185,129,0.6);">2 reels</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-section">
+          <h4>// Budget Split</h4>
+          <div class="channel-list">
+            <div class="channel-row">
+              <div class="channel-meta"><span class="channel-name">Boosted Reels</span><span class="channel-spend">₹5,000 · 63%</span></div>
+              <div class="channel-track"><div class="channel-fill" style="width:63%; background:var(--green);"></div></div>
+            </div>
+            <div class="channel-row">
+              <div class="channel-meta"><span class="channel-name">Boosted Carousel Posts</span><span class="channel-spend">₹2,000 · 25%</span></div>
+              <div class="channel-track"><div class="channel-fill" style="width:25%; background:var(--green);"></div></div>
+            </div>
+            <div class="channel-row">
+              <div class="channel-meta"><span class="channel-name">Story Ads</span><span class="channel-spend">₹1,000 · 12%</span></div>
+              <div class="channel-track"><div class="channel-fill" style="width:12%; background:var(--green);"></div></div>
+            </div>
+          </div>
+          <h4 style="margin-top:1.4rem;">// What I Learned</h4>
+          <div class="insight-list">
+            <div class="insight-item"><div class="insight-dot dot-green"></div>Reels consistently outperformed static posts — 3× more organic reach per post</div>
+            <div class="insight-item"><div class="insight-dot dot-blue"></div>Posting at 7–9 PM on weekdays drove 55% higher engagement vs. other time slots</div>
+            <div class="insight-item"><div class="insight-dot dot-amber"></div>Hashtag strategy refresh in month 2 doubled non-follower reach on organic posts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-meta">
+          <div class="intern-badge">⚡ Agency Project · Self-Founded Agency</div>
+          <div class="project-brand">Case Study 03 · Google Search Ads · Small Business</div>
+          <div class="project-title">Local Coaching Centre — Google Search Campaign</div>
+          <div class="project-desc">Through the social media agency I co-founded, ran a Google Search campaign for a Delhi-based coaching centre targeting students searching for entrance exam prep. Budget: ₹12,000 over 3 weeks.</div>
+        </div>
+        <div class="project-kpis">
+          <div class="kpi"><span class="kpi-val green">5.1%</span><span class="kpi-name">CTR</span></div>
+          <div class="kpi"><span class="kpi-val blue">₹169</span><span class="kpi-name">CPC</span></div>
+          <div class="kpi"><span class="kpi-val amber">48</span><span class="kpi-name">Leads</span></div>
+          <div class="kpi"><span class="kpi-val">₹12K</span><span class="kpi-name">Budget</span></div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-section">
+          <h4>// Search Funnel</h4>
+          <div class="funnel">
+            <div class="funnel-step">
+              <span class="funnel-label">Impressions</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%; background:rgba(37,99,235,0.45);">14,200</div></div>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-label">Clicks</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:52%; background:rgba(37,99,235,0.45);">724</div></div>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-label">Landing Page</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:30%; background:rgba(37,99,235,0.45);">390</div></div>
+            </div>
+            <div class="funnel-step">
+              <span class="funnel-label">Enquiry / Lead</span>
+              <div class="funnel-bar-wrap"><div class="funnel-bar" style="width:12%; background:rgba(16,185,129,0.6);">48</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-section">
+          <h4>// Keyword Strategy</h4>
+          <div class="channel-list">
+            <div class="channel-row">
+              <div class="channel-meta"><span class="channel-name">Exact Match (high intent)</span><span class="channel-spend">₹7,200 · 60%</span></div>
+              <div class="channel-track"><div class="channel-fill" style="width:60%; background:var(--amber);"></div></div>
+            </div>
+            <div class="channel-row">
+              <div class="channel-meta"><span class="channel-name">Phrase Match</span><span class="channel-spend">₹3,600 · 30%</span></div>
+              <div class="channel-track"><div class="channel-fill" style="width:30%; background:var(--amber);"></div></div>
+            </div>
+            <div class="channel-row">
+              <div class="channel-meta"><span class="channel-name">Broad Match (testing)</span><span class="channel-spend">₹1,200 · 10%</span></div>
+              <div class="channel-track"><div class="channel-fill" style="width:10%; background:var(--amber);"></div></div>
+            </div>
+          </div>
+          <h4 style="margin-top:1.4rem;">// What I Learned</h4>
+          <div class="insight-list">
+            <div class="insight-item"><div class="insight-dot dot-green"></div>Exact match keywords had 5.1% CTR vs. 1.8% for broad — reallocated budget in week 2</div>
+            <div class="insight-item"><div class="insight-dot dot-blue"></div>Adding negative keywords ("free courses") cut wasted impressions by 30%</div>
+            <div class="insight-item"><div class="insight-dot dot-amber"></div>Ad copy featuring "Batch starting soon" urgency improved CTR by 1.4 percentage points</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-eyebrow">// Work History</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-period">01/2026 – 03/2026</div>
+      <div>
+        <div class="exp-role">Performance Marketing Intern</div>
+        <div class="exp-company">Break the Code</div>
+        <ul class="exp-bullets">
+          <li>Created and optimised ad creatives to improve engagement and conversion rates.</li>
+          <li>Managed Meta and Google Ads campaigns to generate leads and improve ROI.</li>
+          <li>Assisted in budget management and campaign performance optimisation across platforms.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">07/2025 – 11/2025<br>Delhi, India</div>
+      <div>
+        <div class="exp-role">Digital Marketing Executive</div>
+        <div class="exp-company">LAD Studio</div>
+        <ul class="exp-bullets">
+          <li>Managed Instagram page and content calendar for an architecture and interior design brand.</li>
+          <li>Collaborated with the team during shoots to capture visuals for social content.</li>
+          <li>Monitored performance analytics and suggested data-backed improvements regularly.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">02/2025 – 06/2026<br>Delhi</div>
+      <div>
+        <div class="exp-role">Digital Marketing Intern</div>
+        <div class="exp-company">Hamari Pahchan</div>
+        <ul class="exp-bullets">
+          <li>Created and scheduled content across Instagram, Facebook, and LinkedIn.</li>
+          <li>Boosted engagement through reels, stories, and hashtag strategy optimisation.</li>
+          <li>Supported campaign planning, content calendar management, and weekly performance reporting.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-period">01/2024 – 03/2026<br>India</div>
+      <div>
+        <div class="exp-role">Social Media Strategist & Co-founder</div>
+        <div class="exp-company">Self-Founded Social Media Marketing Agency</div>
+        <ul class="exp-bullets">
+          <li>Co-founded and ran a social media marketing agency managing multiple client accounts.</li>
+          <li>Created content strategies and optimised paid campaigns for brand awareness and reach.</li>
+          <li>Produced multiple reels that went viral, achieving millions of views for client accounts.</li>
+          <li>Monitored analytics and adjusted strategies based on performance data each week.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EDUCATION & CERTS -->
+<section>
+  <p class="section-eyebrow">// Education & Certifications</p>
+  <h2 class="section-title">Credentials</h2>
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem; margin-bottom:1.25rem; display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+    <div>
+      <div style="font-family:var(--mono); font-size:0.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.45rem;">11/2022 – 07/2025</div>
+      <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.2rem;">Marketing & Management of Insurance</div>
+      <div style="font-size:0.8rem; color:var(--blue-light); font-family:var(--mono); margin-bottom:0.5rem;">College of Vocational Studies, Delhi University</div>
+      <div style="font-size:0.8rem; color:var(--muted); line-height:1.65;">Consumer Behaviour, Brand Strategy, Marketing Communications, Business Law & Management Principles.</div>
+    </div>
+    <div>
+      <div style="font-family:var(--mono); font-size:0.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.45rem;">03/2025 – 06/2025</div>
+      <div style="font-weight:700; font-size:0.95rem; margin-bottom:0.2rem;">Digital Marketing Course</div>
+      <div style="font-size:0.8rem; color:var(--blue-light); font-family:var(--mono); margin-bottom:0.5rem;">Internshala · Certified</div>
+      <div style="font-size:0.8rem; color:var(--muted); line-height:1.65;">SEO, SEM, Social Media Marketing, Google Ads, Email Marketing, and campaign planning fundamentals.</div>
+    </div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card"><div class="cert-icon">📊</div><div><div class="cert-name">Meta Ads — Ads Manager</div><div class="cert-issuer">Practical · Break the Code Internship</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🔍</div><div><div class="cert-name">Google Ads — Search & Display</div><div class="cert-issuer">Practical · Break the Code Internship</div></div></div>
+    <div class="cert-card"><div class="cert-icon">📈</div><div><div class="cert-name">Google Analytics (GA4)</div><div class="cert-issuer">Self-learned · Applied in campaigns</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🎬</div><div><div class="cert-name">Video Editing — InShot, CapCut, VN</div><div class="cert-issuer">Applied in agency & internship work</div></div></div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <p class="section-eyebrow" style="text-align:center; margin-bottom:0.9rem;">// Let's Work Together</p>
+    <h2>Open to Opportunities</h2>
+    <p>Looking for performance marketing, paid media, or digital marketing roles. If you need someone who can run campaigns, read data, and improve results — let's talk.</p>
+    <div class="contact-links">
+      <a href="mailto:bhagatdheeraj00@gmail.com" class="contact-link">📧 bhagatdheeraj00@gmail.com</a>
+      <a href="tel:+919149755123" class="contact-link">📞 +91-9149755123</a>
+      <a href="https://www.linkedin.com/in/ritik-yadav-b262a4380" target="_blank" class="contact-link">🔗 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Dheeraj Bhagat · Andheri, Mumbai</span>
+  <span style="color:var(--blue-light);">Performance Marketing · Meta Ads · Google Ads</span>
+</footer>
+
+<script>
+  function animateCount(el, target, suffix, decimals, duration) {
+    const start = performance.now();
+    function update(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      el.textContent = (target * ease).toFixed(decimals) + suffix;
+      if (t < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      animateCount(document.getElementById('t-roas'), 3.8, '×', 1, 1600);
+      animateCount(document.getElementById('t-intern'), 3, '', 0, 1200);
+    }, 300);
+  });
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.project-card, .skill-card, .cert-card, .exp-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(18px)';
+    el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
